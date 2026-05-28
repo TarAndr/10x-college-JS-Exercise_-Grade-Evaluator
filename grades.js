@@ -89,7 +89,7 @@ const EXAM = 0.6;
 const HOMEWORK = 0.4;
 const calculateWeightedScore = (exam, homework, bonus = 0) => {
     let result = exam * EXAM + homework * HOMEWORK + bonus;
-    return result;
+    return result.toFixed(2);
 }
 
 let weightedScore = calculateWeightedScore(80, 90); // 0.6*80 + 0.4*90 + 0 = 84.00
@@ -174,7 +174,7 @@ function createTracker(subjectName, passingScore = 60) {
             // 3. Print the summary line (see expected output below)
             // [Mathematics] #1 score: 78 avg: 78.00 high: 78 low: 78 → Pass
             const label = score >= passingScore ? 'Pass' : 'Fail';
-            console.log(`[${subjectName}] #${count} score: ${score} avg: ${total/count} high: ${highest} low: ${lowest} → ${label}`);
+            console.log(`[${subjectName}] #${count} score: ${score} avg: ${(total/count).toFixed(2)} high: ${highest} low: ${lowest} → ${label}`);
         }else{
             console.log(`[${subjectName}] Error: invalid score, not recorded.`);
         }
